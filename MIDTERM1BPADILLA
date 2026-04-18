@@ -1,0 +1,70 @@
+sports = ["Basketball", "Volleyball", "Badminton", "Chess", "Table Tennis"]
+categories = ["Team", "Team", "Individual", "Individual", "Individual"]
+
+
+section_name = input("Class section: ")
+coordinator_name = input("Coordinator name: ")
+
+
+print("\n==========================================")
+print("   INTRAMURALS -- SPORTS EVENTS")
+print("==========================================")
+for i in range(5):
+    number = i + 1
+    print(str(number) + ". " + sports[i] + " [" + categories[i] + "]")
+print("==========================================")
+
+total_points = 0
+game_logs = [] 
+
+
+for i in range(1, 5):
+    print("\n--- GAME " + str(i) + " ---")
+    sport_num = int(input("Sport number (0 to skip): "))
+
+    if sport_num == 0:
+        continue 
+    
+    chosen_sport = sports[sport_num - 1]
+    chosen_cat = categories[sport_num - 1]
+    
+    opponent = input("Opposing section: ")
+    result = input("Result (W/L): ")
+
+    if result == "W" or result == "w":
+        points = 3
+        win_loss_text = "WIN"
+    else:
+        points = 0
+        win_loss_text = "LOSS"
+
+    total_points = total_points + points
+    
+    
+    log = "[" + str(len(game_logs) + 1) + "] " + chosen_sport + " [" + chosen_cat + "]\n    vs " + opponent + " | Result: " + win_loss_text + " | Points: " + str(points)
+    game_logs.append(log)
+
+
+if total_points >= 9:
+    standing = "GOLD CONTENDER"
+elif total_points >= 6:
+    standing = "SILVER PUSH"
+else:
+    standing = "KEEP FIGHTING!"
+
+
+print("\n=============================================")
+print("     " + section_name + " -- GAME RESULTS BOARD")
+print("=============================================")
+print("Coordinator : " + coordinator_name)
+print("---------------------------------------------")
+
+
+for i in range(len(game_logs)):
+    print(game_logs[i])
+    print("") # space sa bawat entry
+
+print("---------------------------------------------")
+print("Total Points   : " + str(total_points))
+print("Standing       : " + standing)
+print("=============================================")
